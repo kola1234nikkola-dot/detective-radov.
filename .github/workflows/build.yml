@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -24,13 +24,12 @@ jobs:
           pip install --upgrade pip
           pip install buildozer cython==0.29.36 virtualenv
 
-      - name: Build AP� with Buildozer
+      - name: Build APK with Buildozer
         run: |
           yes | buildozer -v android debug
 
-      - name: Upload AP� artifact
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Detective-Radov-APK
           path: bin/*.apk
-          
